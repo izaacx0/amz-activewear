@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="description" content="AMZ Activewear: roupas esportivas de Parintins, Amazonas. Força da Floresta.">
+<title>AMZ Activewear | Força da Floresta</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap">
+<style>
+:root{
+  --red:#b8231f;
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --ease-drawer:cubic-bezier(0.32,0.72,0,1);
+  --fg:#f2ebdd;
+  --muted:rgb(242 235 221/.72);
+}
+*{box-sizing:border-box}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{margin:0;background:#0a0a0a;color:var(--fg);font-family:"Montserrat",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.5;transition:color 300ms ease}
+body.tone-dark{--fg:#0a0a0a;--muted:rgb(10 10 10/.68)}
+button,a{touch-action:manipulation;font:inherit;color:inherit}
+button{cursor:pointer;user-select:none;-webkit-user-select:none;background:none;border:0}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.price{font-variant-numeric:tabular-nums}
+
+/* Fundos: cada cor da camisa tem sua camada, e só a opacidade muda */
+.bg{position:fixed;inset:0;opacity:0;transition:opacity 300ms ease;z-index:-1}
+.bg.on{opacity:1}
+
+/* Splash (só na primeira visita da sessão) */
+.splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#0a0a0a;transition:transform 500ms var(--ease-drawer)}
+.splash.done{transform:translateY(-100%)}
+.splash-mark{display:grid;justify-items:center;gap:.5rem;color:#f2ebdd;transition:opacity 300ms var(--ease-out),transform 300ms var(--ease-out)}
+.splash-mark strong{font-size:clamp(4rem,22vw,9rem);font-weight:800;letter-spacing:-0.05em;line-height:1}
+.splash-mark span{color:var(--red);font-weight:700;letter-spacing:.02em}
+.splash.start .splash-mark{opacity:1;transform:none}
+.splash:not(.start) .splash-mark{opacity:0;transform:translateY(12px)}
+
+.stage{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:env(safe-area-inset-top) 1.25rem calc(1rem + env(safe-area-inset-bottom));max-width:80rem;margin:0 auto}
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:64px}
+.wordmark{font-weight:800;font-size:1.5rem;letter-spacing:-0.02em;text-decoration:none}
+.wordmark span{font-size:.8rem;margin-left:.25rem}
+.links{display:none;gap:.25rem}
+.links a{min-height:44px;padding:0 .9rem;display:inline-flex;align-items:center;text-decoration:none;font-weight:500;border-radius:999px}
+.links a[aria-current="page"]{background:var(--fg);color:var(--bg-contrast,#0a0a0a)}
+body.tone-dark .links a[aria-current="page"]{color:#f2ebdd}
+.bag{min-width:44px;min-height:44px;padding:0 .9rem;font-weight:700}
+
+.main{display:grid;gap:1rem;align-items:center;grid-template-columns:1fr;grid-template-areas:"copy" "shirt" "buy";padding:.5rem 0}
+.copy{grid-area:copy}
+.copy h1{margin:0 0 .75rem;font-size:clamp(2rem,7vw,3.5rem);line-height:1.05;font-weight:800;letter-spacing:-0.03em;text-wrap:balance}
+.copy p{margin:0 0 1.25rem;max-width:38ch;color:var(--muted)}
+.cta{min-height:44px;min-width:11rem;padding:0 1.5rem;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;text-decoration:none;background:var(--fg);color:var(--cta-text,#0a0a0a);transition:transform 160ms var(--ease-out)}
+body.tone-dark .cta{color:#f2ebdd}
+.cta:active{transform:scale(0.97)}
+
+.shirt-wrap{grid-area:shirt;position:relative;justify-self:center;width:min(78vw,24rem);aspect-ratio:300/340;touch-action:pan-y}
+.shirt{width:100%;height:100%;display:block;transition:transform 280ms var(--ease-out),opacity 280ms var(--ease-out)}
+.shirt.out{transform:translateY(-6%);opacity:0}
+.shirt.pre{transform:translateY(6%);opacity:0;transition:none}
+.floor{position:absolute;left:18%;right:18%;bottom:-2%;height:6%;border-radius:50%;background:rgb(0 0 0/.35);filter:blur(10px)}
+
+.buy{grid-area:buy;display:grid;gap:.75rem;justify-items:start}
+.name{margin:0;font-weight:700}
+.price{margin:0;font-size:1.75rem;font-weight:800;min-width:8ch}
+.sizes{display:flex;gap:.5rem}
+.size{width:44px;height:44px;border-radius:50%;border:2px solid currentColor;font-weight:700;transition:transform 160ms var(--ease-out),background-color 150ms ease,color 150ms ease}
+.size:active{transform:scale(0.97)}
+.size[aria-checked="true"]{background:var(--fg);color:#0a0a0a;border-color:var(--fg)}
+body.tone-dark .size[aria-checked="true"]{color:#f2ebdd}
+
+.foot{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:.75rem}
+.arrows{display:flex;gap:.5rem}
+.arrow{width:44px;height:44px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;transition:transform 160ms var(--ease-out)}
+.arrow:active{transform:scale(0.97)}
+.tag{text-align:center;font-weight:700;line-height:1.3}
+.tag small{display:block;font-weight:500;color:var(--muted)}
+.next{width:44px;height:44px;display:grid;place-items:center;border-radius:10px}
+.next svg{width:36px;height:36px}
+
+@media (hover:hover) and (pointer:fine){
+  .links a:hover,.bag:hover{background:rgb(128 128 128/.2)}
+  .arrow:hover{background:rgb(128 128 128/.2)}
+}
+@media (min-width:56rem){
+  .links{display:flex}
+  .main{grid-template-columns:1fr minmax(0,1.1fr) 1fr;grid-template-areas:"copy shirt buy";gap:2rem}
+  .buy{justify-items:end;text-align:right}
+  .foot{grid-template-columns:auto 1fr 44px}
+}
+
+/* Entrada: um único momento orquestrado, com delays curtos e não uniformes */
+.rise{opacity:0;transform:translateY(12px)}
+body.ready .rise{opacity:1;transform:none;transition:opacity 300ms var(--ease-out),transform 300ms var(--ease-out);transition-delay:var(--d,0ms)}
+.drop{opacity:0;transform:translateY(-24px)}
+body.ready .drop{opacity:1;transform:none;transition:opacity 400ms var(--ease-out) 90ms,transform 500ms var(--ease-drawer) 90ms}
+
+@media (prefers-reduced-motion:reduce){
+  .splash{display:none}
+  .rise,.drop,body.ready .rise,body.ready .drop{transform:none;transition:opacity 150ms ease}
+  .shirt,.shirt.out,.shirt.pre{transform:none}
+  .cta:active,.size:active,.arrow:active{transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Molde da camisa. As cores entram por variáveis CSS (--c camisa, --p estampa). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".18"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".22"/>
+    </linearGradient>
+    <symbol id="tee" viewBox="0 -40 300 340">
+      <path d="M150 -4V-16C150-30 168-30 168-40M150-4L84 32M150-4L216 32" fill="none" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="tee-body" d="M100 40L60 60L15 110L50 140L75 120V268Q75 280 87 280H213Q225 280 225 268V120L250 140L285 110L240 60L200 40Q150 78 100 40Z" fill="var(--c,#0a0a0a)"/>
+      <use href="#tee-body" fill="url(#shade)"/>
+      <path d="M100 40Q150 78 200 40Q150 62 100 40Z" fill="rgb(0 0 0/.35)"/>
+      <text x="150" y="150" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="34" letter-spacing="-1.5" fill="var(--p,#f2ebdd)">AMZ</text>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="bg" data-bg="0" style="background:radial-gradient(120% 90% at 50% 30%,#3a3836,#0a0a0a)"></div>
+<div class="bg" data-bg="1" style="background:radial-gradient(120% 90% at 50% 30%,#d4322d,#7c0f0d)"></div>
+<div class="bg" data-bg="2" style="background:radial-gradient(120% 90% at 50% 30%,#fbf6ea,#d8ccb2)"></div>
+
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="splash-mark"><strong>AMZ</strong><span>Força da Floresta</span></div>
+</div>
+
+<div class="stage">
+  <nav class="nav rise" style="--d:0ms" aria-label="Principal">
+    <a class="wordmark" href="#" aria-label="AMZ Activewear, início">AMZ<span>Activewear</span></a>
+    <div class="links">
+      <a href="#" aria-current="page">Camisas</a>
+      <a href="#">Regatas</a>
+      <a href="#">Sobre nós</a>
+    </div>
+    <button class="bag" type="button" aria-label="Abrir sacola">Sacola</button>
+  </nav>
+
+  <main class="main">
+    <section class="copy rise" style="--d:50ms">
+      <h1>Vista a força<br>da floresta.</h1>
+      <p>Camisas esportivas pensadas para o calor e o ritmo do Amazonas, feitas em Parintins.</p>
+      <a class="cta" href="#camisas">Ver camisas</a>
+    </section>
+
+    <div class="shirt-wrap drop" id="wrap">
+      <svg class="shirt" id="shirt" viewBox="0 -40 300 340" role="img" aria-label="Camisa AMZ"><use href="#tee"/></svg>
+      <div class="floor" aria-hidden="true"></div>
+    </div>
+
+    <section class="buy rise" style="--d:120ms">
+      <p class="name" id="name"></p>
+      <p class="price" id="price"></p>
+      <div class="sizes" role="radiogroup" aria-label="Tamanho" id="sizes"></div>
+    </section>
+  </main>
+
+  <div class="foot rise" style="--d:160ms">
+    <div class="arrows">
+      <button class="arrow" id="prev" type="button" aria-label="Camisa anterior">&#8592;</button>
+      <button class="arrow" id="nextBtn" type="button" aria-label="Próxima camisa">&#8594;</button>
+    </div>
+    <p class="tag">Parintins, Amazonas<small>Força da Floresta</small></p>
+    <button class="next" id="thumb" type="button" aria-label="Ver próxima cor"><svg viewBox="0 -40 300 340" id="thumbSvg"><use href="#tee"/></svg></button>
+  </div>
+</div>
+<p class="sr-only" id="live" aria-live="polite"></p>
+
+<script>
+// Edite aqui: nome, preço, cores e fundo de cada camisa. "dark" = texto preto (fundo claro).
+var V=[
+  {name:"Camisa Onça Preta",price:89.9,shirt:"#0a0a0a",print:"#f2ebdd",dark:false},
+  {name:"Camisa Floresta Vermelha",price:99.9,shirt:"#b8231f",print:"#f2ebdd",dark:false},
+  {name:"Camisa AMZ Creme",price:89.9,shirt:"#efe6d2",print:"#0a0a0a",dark:true}
+];
+var brl=new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
+var $=function(id){return document.getElementById(id)};
+var i=0,busy=null;
+
+["P","M","G","GG"].forEach(function(s,k){
+  var b=document.createElement("button");
+  b.type="button";b.className="size";b.setAttribute("role","radio");
+  b.setAttribute("aria-checked",String(k===1));b.textContent=s;
+  b.onclick=function(){document.querySelectorAll(".size").forEach(function(x){x.setAttribute("aria-checked",String(x===b))})};
+  $("sizes").appendChild(b);
+});
+
+function paint(n,first){
+  var v=V[n],nx=V[(n+1)%V.length];
+  var sh=$("shirt");
+  sh.style.setProperty("--c",v.shirt);sh.style.setProperty("--p",v.print);
+  $("thumbSvg").style.setProperty("--c",nx.shirt);$("thumbSvg").style.setProperty("--p",nx.print);
+  $("name").textContent=v.name;$("price").textContent=brl.format(v.price);
+  document.body.classList.toggle("tone-dark",v.dark);
+  document.querySelectorAll(".bg").forEach(function(b){b.classList.toggle("on",+b.dataset.bg===n)});
+  document.querySelector('meta[name="theme-color"]').content=["#0a0a0a","#b8231f","#efe6d2"][n]||"#0a0a0a";
+  if(!first)$("live").textContent=v.name+", "+brl.format(v.price);
+}
+function go(dir){
+  var sh=$("shirt");
+  clearTimeout(busy);
+  sh.classList.add("out");
+  busy=setTimeout(function(){
+    i=(i+dir+V.length)%V.length;
+    paint(i);
+    sh.classList.remove("out");sh.classList.add("pre");
+    void sh.offsetWidth;
+    sh.classList.remove("pre");
+  },160);
+}
+$("prev").onclick=function(){go(-1)};
+$("nextBtn").onclick=function(){go(1)};
+$("thumb").onclick=function(){go(1)};
+document.addEventListener("keydown",function(e){
+  if(e.key==="ArrowLeft")go(-1);
+  if(e.key==="ArrowRight")go(1);
+});
+// Deslizar no celular: distância ou velocidade
+var sx=0,st=0;
+$("wrap").addEventListener("pointerdown",function(e){sx=e.clientX;st=Date.now()});
+$("wrap").addEventListener("pointerup",function(e){
+  var d=e.clientX-sx,t=Math.max(Date.now()-st,1);
+  if(Math.abs(d)>50||Math.abs(d)/t>0.11)go(d<0?1:-1);
+});
+
+paint(0,true);
+
+// Splash: aparece só uma vez por sessão e é pulada com movimento reduzido
+var seen=false;
+try{seen=sessionStorage.getItem("amz-intro")==="1"}catch(e){}
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function ready(){document.body.classList.add("ready")}
+if(seen||reduce){$("splash").style.display="none";ready()}
+else{
+  var s=$("splash");
+  requestAnimationFrame(function(){s.classList.add("start")});
+  setTimeout(function(){
+    s.classList.add("done");ready();
+    try{sessionStorage.setItem("amz-intro","1")}catch(e){}
+  },1100);
+  setTimeout(function(){s.style.display="none"},1700);
+}
+</script>
+</body>
+</html>
