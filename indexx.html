@@ -2,252 +2,1382 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<meta name="theme-color" content="#0a0a0a">
-<meta name="description" content="AMZ Activewear: roupas esportivas de Parintins, Amazonas. Força da Floresta.">
-<title>AMZ Activewear | Força da Floresta</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AMZ Activewear — Drop 01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --red:#b8231f;
-  --ease-out:cubic-bezier(0.23,1,0.32,1);
-  --ease-drawer:cubic-bezier(0.32,0.72,0,1);
-  --fg:#f2ebdd;
-  --muted:rgb(242 235 221/.72);
-}
-*{box-sizing:border-box}
-html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none}
-body{margin:0;background:#0a0a0a;color:var(--fg);font-family:"Montserrat",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.5;transition:color 300ms ease}
-body.tone-dark{--fg:#0a0a0a;--muted:rgb(10 10 10/.68)}
-button,a{touch-action:manipulation;font:inherit;color:inherit}
-button{cursor:pointer;user-select:none;-webkit-user-select:none;background:none;border:0}
-:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.price{font-variant-numeric:tabular-nums}
+  :root {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
-/* Fundos: cada cor da camisa tem sua camada, e só a opacidade muda */
-.bg{position:fixed;inset:0;opacity:0;transition:opacity 300ms ease;z-index:-1}
-.bg.on{opacity:1}
+    /* Tokens dinâmicos atualizados pelo produto ativo */
+    --bg-center: #c90f32;
+    --bg-edge: #5c0414;
+    --ink: #f8f7f4;
+    --ink-muted: rgba(248, 247, 244, 0.76);
+    --surface-pill: rgba(255, 255, 255, 0.14);
+    --surface-pill-active: #ffffff;
+    --ink-pill-active: #121214;
+    --border-subtle: rgba(248, 247, 244, 0.24);
+    --cta-bg: #ffffff;
+    --cta-ink: #121214;
+  }
 
-/* Splash (só na primeira visita da sessão) */
-.splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#0a0a0a;transition:transform 500ms var(--ease-drawer)}
-.splash.done{transform:translateY(-100%)}
-.splash-mark{display:grid;justify-items:center;gap:.5rem;color:#f2ebdd;transition:opacity 300ms var(--ease-out),transform 300ms var(--ease-out)}
-.splash-mark strong{font-size:clamp(4rem,22vw,9rem);font-weight:800;letter-spacing:-0.05em;line-height:1}
-.splash-mark span{color:var(--red);font-weight:700;letter-spacing:.02em}
-.splash.start .splash-mark{opacity:1;transform:none}
-.splash:not(.start) .splash-mark{opacity:0;transform:translateY(12px)}
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
 
-.stage{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:env(safe-area-inset-top) 1.25rem calc(1rem + env(safe-area-inset-bottom));max-width:80rem;margin:0 auto}
-.nav{display:flex;align-items:center;justify-content:space-between;min-height:64px}
-.wordmark{font-weight:800;font-size:1.5rem;letter-spacing:-0.02em;text-decoration:none}
-.wordmark span{font-size:.8rem;margin-left:.25rem}
-.links{display:none;gap:.25rem}
-.links a{min-height:44px;padding:0 .9rem;display:inline-flex;align-items:center;text-decoration:none;font-weight:500;border-radius:999px}
-.links a[aria-current="page"]{background:var(--fg);color:var(--bg-contrast,#0a0a0a)}
-body.tone-dark .links a[aria-current="page"]{color:#f2ebdd}
-.bag{min-width:44px;min-height:44px;padding:0 .9rem;font-weight:700}
+  html {
+    scrollbar-gutter: stable;
+    background: #141416;
+  }
 
-.main{display:grid;gap:1rem;align-items:center;grid-template-columns:1fr;grid-template-areas:"copy" "shirt" "buy";padding:.5rem 0}
-.copy{grid-area:copy}
-.copy h1{margin:0 0 .75rem;font-size:clamp(2rem,7vw,3.5rem);line-height:1.05;font-weight:800;letter-spacing:-0.03em;text-wrap:balance}
-.copy p{margin:0 0 1.25rem;max-width:38ch;color:var(--muted)}
-.cta{min-height:44px;min-width:11rem;padding:0 1.5rem;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;text-decoration:none;background:var(--fg);color:var(--cta-text,#0a0a0a);transition:transform 160ms var(--ease-out)}
-body.tone-dark .cta{color:#f2ebdd}
-.cta:active{transform:scale(0.97)}
+  body {
+    margin: 0;
+    min-height: 100svh;
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    background: #141416;
+    transition: color 240ms var(--ease-out);
+  }
 
-.shirt-wrap{grid-area:shirt;position:relative;justify-self:center;width:min(78vw,24rem);aspect-ratio:300/340;touch-action:pan-y}
-.shirt{width:100%;height:100%;display:block;transition:transform 280ms var(--ease-out),opacity 280ms var(--ease-out)}
-.shirt.out{transform:translateY(-6%);opacity:0}
-.shirt.pre{transform:translateY(6%);opacity:0;transition:none}
-.floor{position:absolute;left:18%;right:18%;bottom:-2%;height:6%;border-radius:50%;background:rgb(0 0 0/.35);filter:blur(10px)}
+  button, a {
+    font-family: inherit;
+    color: inherit;
+  }
 
-.buy{grid-area:buy;display:grid;gap:.75rem;justify-items:start}
-.name{margin:0;font-weight:700}
-.price{margin:0;font-size:1.75rem;font-weight:800;min-width:8ch}
-.sizes{display:flex;gap:.5rem}
-.size{width:44px;height:44px;border-radius:50%;border:2px solid currentColor;font-weight:700;transition:transform 160ms var(--ease-out),background-color 150ms ease,color 150ms ease}
-.size:active{transform:scale(0.97)}
-.size[aria-checked="true"]{background:var(--fg);color:#0a0a0a;border-color:var(--fg)}
-body.tone-dark .size[aria-checked="true"]{color:#f2ebdd}
+  /* Fundo radial animado por camadas de opacidade/cor */
+  .stage-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(circle at 52% 46%, var(--bg-center) 0%, var(--bg-edge) 85%);
+    transition: background 380ms var(--ease-out);
+    pointer-events: none;
+  }
 
-.foot{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:.75rem}
-.arrows{display:flex;gap:.5rem}
-.arrow{width:44px;height:44px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;transition:transform 160ms var(--ease-out)}
-.arrow:active{transform:scale(0.97)}
-.tag{text-align:center;font-weight:700;line-height:1.3}
-.tag small{display:block;font-weight:500;color:var(--muted)}
-.next{width:44px;height:44px;display:grid;place-items:center;border-radius:10px}
-.next svg{width:36px;height:36px}
+  .app-shell {
+    position: relative;
+    z-index: 1;
+    min-height: 100svh;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 20px 32px 26px;
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
 
-@media (hover:hover) and (pointer:fine){
-  .links a:hover,.bag:hover{background:rgb(128 128 128/.2)}
-  .arrow:hover{background:rgb(128 128 128/.2)}
-}
-@media (min-width:56rem){
-  .links{display:flex}
-  .main{grid-template-columns:1fr minmax(0,1.1fr) 1fr;grid-template-areas:"copy shirt buy";gap:2rem}
-  .buy{justify-items:end;text-align:right}
-  .foot{grid-template-columns:auto 1fr 44px}
-}
+  /* ==================== CABEÇALHO ==================== */
+  .topbar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 16px;
+  }
 
-/* Entrada: um único momento orquestrado, com delays curtos e não uniformes */
-.rise{opacity:0;transform:translateY(12px)}
-body.ready .rise{opacity:1;transform:none;transition:opacity 300ms var(--ease-out),transform 300ms var(--ease-out);transition-delay:var(--d,0ms)}
-.drop{opacity:0;transform:translateY(-24px)}
-body.ready .drop{opacity:1;transform:none;transition:opacity 400ms var(--ease-out) 90ms,transform 500ms var(--ease-drawer) 90ms}
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: none;
+    border: none;
+    padding: 4px 0;
+    cursor: pointer;
+    min-height: 44px;
+    transition: transform 140ms var(--ease-out);
+  }
+  .brand:active { transform: scale(0.97); }
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1;
+  }
+  .brand-text strong {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+  }
+  .brand-text span {
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    opacity: 0.78;
+    margin-top: 3px;
+  }
 
-@media (prefers-reduced-motion:reduce){
-  .splash{display:none}
-  .rise,.drop,body.ready .rise,body.ready .drop{transform:none;transition:opacity 150ms ease}
-  .shirt,.shirt.out,.shirt.pre{transform:none}
-  .cta:active,.size:active,.arrow:active{transform:none}
-}
+  .nav-pills {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .nav-pill {
+    background: transparent;
+    border: 1px solid transparent;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    min-height: 38px;
+    color: var(--ink-muted);
+    transition:
+      background-color 180ms var(--ease-out),
+      color 180ms var(--ease-out),
+      transform 140ms var(--ease-out);
+  }
+  .nav-pill:active { transform: scale(0.97); }
+  .nav-pill.active {
+    background: var(--surface-pill-active);
+    color: var(--ink-pill-active);
+    font-weight: 600;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .nav-pill:not(.active):hover {
+      background: var(--surface-pill);
+      color: var(--ink);
+    }
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .icon-action {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: none;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 160ms var(--ease-out), transform 140ms var(--ease-out);
+  }
+  .icon-action:active { transform: scale(0.95); }
+  @media (hover: hover) and (pointer: fine) {
+    .icon-action:hover { background: var(--surface-pill); }
+  }
+
+  .cart-dot {
+    position: absolute;
+    top: 7px;
+    right: 6px;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    background: #e22634;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    transition: transform 180ms var(--ease-out);
+  }
+  .cart-dot.empty { transform: scale(0); opacity: 0; pointer-events: none; }
+
+  /* ==================== PALCO PRINCIPAL ==================== */
+  .hero-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: center;
+    gap: 24px;
+    padding: 20px 0 8px;
+  }
+
+  /* Coluna Esquerda */
+  .col-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 28px;
+    min-width: 0;
+  }
+
+  .copy-block {
+    max-width: 390px;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: opacity 180ms var(--ease-out), filter 180ms var(--ease-out);
+  }
+  .copy-block.swapping {
+    opacity: 0.45;
+    filter: blur(2px);
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+  }
+
+  .hero-title {
+    margin: 0 0 14px;
+    font-size: clamp(2rem, 3.8vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-desc {
+    margin: 0 0 24px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-muted);
+    min-height: 66px;
+  }
+
+  .cta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 0 22px;
+    border-radius: 999px;
+    border: none;
+    background: var(--cta-bg);
+    color: var(--cta-ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+    transition:
+      transform 140ms var(--ease-out),
+      opacity 160ms var(--ease-out),
+      background-color 200ms var(--ease-out),
+      color 200ms var(--ease-out);
+  }
+  .cta-pill:active { transform: scale(0.97); }
+  @media (hover: hover) and (pointer: fine) {
+    .cta-pill:hover { opacity: 0.9; transform: translateY(-1px); }
+  }
+
+  .socials {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .social-link {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.85;
+    transition: opacity 150ms var(--ease-out), transform 140ms var(--ease-out), background-color 150ms var(--ease-out);
+  }
+  .social-link:active { transform: scale(0.95); }
+  @media (hover: hover) and (pointer: fine) {
+    .social-link:hover { opacity: 1; background: var(--surface-pill); }
+  }
+
+  /* Coluna Central — Produto Flutuante */
+  .col-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    min-width: 0;
+  }
+
+  .garment-stage {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 1 / 1.05;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+  }
+  .garment-stage:active { cursor: grabbing; }
+
+  .garment-slot {
+    width: 84%;
+    aspect-ratio: 1 / 1.06;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    will-change: transform, opacity;
+  }
+
+  .garment-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    filter: drop-shadow(0 28px 28px rgba(0, 0, 0, 0.34));
+  }
+
+  .floor-shadow {
+    position: absolute;
+    bottom: 2%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 58%;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0) 72%);
+    pointer-events: none;
+  }
+
+  /* Controles < > e lema abaixo da camisa */
+  .stage-controls {
+    width: 100%;
+    max-width: 410px;
+    display: grid;
+    grid-template-columns: 46px 1fr 46px;
+    align-items: center;
+    margin-top: 6px;
+  }
+
+  .arrow-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle);
+    background: rgba(0, 0, 0, 0.24);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition:
+      transform 140ms var(--ease-out),
+      opacity 180ms var(--ease-out),
+      background-color 160ms var(--ease-out);
+  }
+  .arrow-btn:active { transform: scale(0.94); }
+  .arrow-btn.hidden-edge {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.92);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .arrow-btn:not(.hidden-edge):hover {
+      background: var(--surface-pill);
+    }
+  }
+
+  .motto {
+    text-align: center;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+  }
+
+  /* Coluna Direita — Preço, Tamanhos e Miniatura Próxima */
+  .col-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    min-width: 0;
+    height: 100%;
+  }
+
+  .purchase-panel {
+    width: 100%;
+    max-width: 240px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .price-current {
+    font-size: clamp(1.65rem, 2.6vw, 2.25rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .price-old {
+    font-size: 17px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    text-decoration: line-through;
+    color: var(--ink-muted);
+    margin-top: 4px;
+    margin-bottom: 22px;
+  }
+
+  .size-heading {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    margin-bottom: 12px;
+  }
+
+  .sizes-row {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+  .size-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle);
+    background: rgba(18, 18, 20, 0.72);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+      transform 140ms var(--ease-out),
+      background-color 180ms var(--ease-out),
+      color 180ms var(--ease-out),
+      border-color 180ms var(--ease-out);
+  }
+  .size-circle:active { transform: scale(0.95); }
+  .size-circle.selected {
+    background: #ffffff;
+    color: #121214;
+    border-color: #ffffff;
+  }
+
+  /* Miniatura flutuante no canto inferior direito (igual ao vídeo) */
+  .next-preview {
+    width: 112px;
+    height: 124px;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 180ms var(--ease-out), opacity 180ms var(--ease-out);
+  }
+  .next-preview:active { transform: scale(0.96); }
+  @media (hover: hover) and (pointer: fine) {
+    .next-preview:hover { transform: translateY(-4px) scale(1.04); }
+  }
+  .next-preview-label {
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+
+  /* ==================== RESPONSIVO MOBILE (ATÉ 320px) ==================== */
+  @media (max-width: 900px) {
+    .app-shell {
+      padding: 14px 16px 24px;
+    }
+    .topbar {
+      grid-template-columns: auto auto;
+      grid-template-rows: auto auto;
+    }
+    .nav-pills {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      justify-content: flex-start;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      padding-bottom: 4px;
+    }
+    .hero-stage {
+      grid-template-columns: 1fr;
+      gap: 18px;
+      padding-top: 8px;
+    }
+    .col-center { order: 1; }
+    .col-right  { order: 2; align-items: stretch; gap: 16px; }
+    .col-left   { order: 3; gap: 20px; }
+
+    .purchase-panel {
+      max-width: 100%;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .price-old { margin-bottom: 0; }
+    .sizes-row { justify-content: flex-start; }
+    .next-preview { display: none; }
+    .copy-block { min-height: auto; }
+    .hero-desc { min-height: auto; }
+  }
+
+  /* ==================== GAVETA DA SACOLA + MODAL SOBRE ==================== */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(10, 10, 12, 0.56);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 240ms var(--ease-out);
+  }
+  .backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 70;
+    width: 100%;
+    max-width: 390px;
+    background: #111113;
+    color: #f4f4f6;
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 340ms var(--ease-drawer);
+    touch-action: pan-y;
+  }
+  .drawer.open { transform: translateX(0); }
+  .drawer.dragging { transition: none; }
+
+  .drawer-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .drawer-items {
+    flex: 1;
+    overflow-y: auto;
+    margin: 14px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .bag-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .bag-row-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .qty-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .qty-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 120ms var(--ease-out);
+  }
+  .qty-btn:active { transform: scale(0.94); }
+
+  .checkout-btn {
+    width: 100%;
+    height: 48px;
+    border-radius: 999px;
+    border: none;
+    background: #ffffff;
+    color: #121214;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 140ms var(--ease-out), background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+  }
+  .checkout-btn:active { transform: scale(0.97); }
+  @media (hover: hover) and (pointer: fine) {
+    .checkout-btn:hover { background: #c90f32; color: #fff; }
+  }
+
+  /* Modal Sobre */
+  .modal-card {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    z-index: 75;
+    width: calc(100% - 32px);
+    max-width: 480px;
+    background: #141416;
+    color: #f4f4f6;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    padding: 26px;
+    transform: translate(-50%, -50%) scale(0.95);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 240ms var(--ease-out), opacity 220ms var(--ease-out);
+  }
+  .modal-card.open {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Toast de confirmação */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 80;
+    transform: translate(-50%, 120%);
+    opacity: 0;
+    background: #121214;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 12px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    pointer-events: none;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    transition: transform 280ms var(--ease-out), opacity 240ms var(--ease-out);
+  }
+  .toast.show {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stage-backdrop,
+    .copy-block,
+    .garment-slot,
+    .drawer,
+    .modal-card,
+    .toast {
+      transition-duration: 180ms;
+      filter: none !important;
+    }
+  }
 </style>
 </head>
 <body>
 
-<!-- Molde da camisa. As cores entram por variáveis CSS (--c camisa, --p estampa). -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fff" stop-opacity=".18"/>
-      <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
-      <stop offset="1" stop-color="#000" stop-opacity=".22"/>
-    </linearGradient>
-    <symbol id="tee" viewBox="0 -40 300 340">
-      <path d="M150 -4V-16C150-30 168-30 168-40M150-4L84 32M150-4L216 32" fill="none" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      <path id="tee-body" d="M100 40L60 60L15 110L50 140L75 120V268Q75 280 87 280H213Q225 280 225 268V120L250 140L285 110L240 60L200 40Q150 78 100 40Z" fill="var(--c,#0a0a0a)"/>
-      <use href="#tee-body" fill="url(#shade)"/>
-      <path d="M100 40Q150 78 200 40Q150 62 100 40Z" fill="rgb(0 0 0/.35)"/>
-      <text x="150" y="150" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="34" letter-spacing="-1.5" fill="var(--p,#f2ebdd)">AMZ</text>
-    </symbol>
-  </defs>
-</svg>
+<div class="stage-backdrop" aria-hidden="true"></div>
 
-<div class="bg" data-bg="0" style="background:radial-gradient(120% 90% at 50% 30%,#3a3836,#0a0a0a)"></div>
-<div class="bg" data-bg="1" style="background:radial-gradient(120% 90% at 50% 30%,#d4322d,#7c0f0d)"></div>
-<div class="bg" data-bg="2" style="background:radial-gradient(120% 90% at 50% 30%,#fbf6ea,#d8ccb2)"></div>
+<div class="app-shell">
+  <!-- CABEÇALHO -->
+  <header class="topbar">
+    <button class="brand" id="brandHomeBtn" aria-label="AMZ Activewear Início">
+      <div id="brandLogoSlot" style="width:40px;height:36px;"></div>
+      <div class="brand-text">
+        <strong>AMZ</strong>
+        <span>ACTIVEWEAR</span>
+      </div>
+    </button>
 
-<div class="splash" id="splash" aria-hidden="true">
-  <div class="splash-mark"><strong>AMZ</strong><span>Força da Floresta</span></div>
-</div>
+    <nav class="nav-pills" aria-label="Categorias">
+      <button class="nav-pill active" data-cat="all">Início</button>
+      <button class="nav-pill" data-cat="oversized">Oversized</button>
+      <button class="nav-pill" data-cat="compressao">Compressão</button>
+      <button class="nav-pill" data-cat="slim">Slim Fit</button>
+      <button class="nav-pill" data-cat="about">Sobre</button>
+    </nav>
 
-<div class="stage">
-  <nav class="nav rise" style="--d:0ms" aria-label="Principal">
-    <a class="wordmark" href="#" aria-label="AMZ Activewear, início">AMZ<span>Activewear</span></a>
-    <div class="links">
-      <a href="#" aria-current="page">Camisas</a>
-      <a href="#">Regatas</a>
-      <a href="#">Sobre nós</a>
+    <div class="top-actions">
+      <a class="icon-action" href="https://wa.me/5592999999999" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+      </a>
+
+      <button class="icon-action" id="openBagBtn" aria-label="Abrir sacola">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 7h12l1 13H5L6 7z"/>
+          <path d="M9 7a3 3 0 0 1 6 0"/>
+        </svg>
+        <span class="cart-dot empty" id="cartBadge">0</span>
+      </button>
     </div>
-    <button class="bag" type="button" aria-label="Abrir sacola">Sacola</button>
-  </nav>
+  </header>
 
-  <main class="main">
-    <section class="copy rise" style="--d:50ms">
-      <h1>Vista a força<br>da floresta.</h1>
-      <p>Camisas esportivas pensadas para o calor e o ritmo do Amazonas, feitas em Parintins.</p>
-      <a class="cta" href="#camisas">Ver camisas</a>
+  <!-- PALCO PRINCIPAL -->
+  <main class="hero-stage">
+    <!-- ESQUERDA -->
+    <section class="col-left">
+      <div class="copy-block" id="copyBlock">
+        <div class="eyebrow" id="productFit">Oversized Pump Cover</div>
+        <h1 class="hero-title" id="productTitle">Vista Sua Garra.<br>Força da Floresta.</h1>
+        <p class="hero-desc" id="productDesc"></p>
+        <div>
+          <button class="cta-pill" id="addToBagBtn">
+            <span>Garantir peça</span>
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="socials" aria-label="Redes sociais">
+        <a class="social-link" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>
+          </svg>
+        </a>
+        <a class="social-link" href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+          </svg>
+        </a>
+        <a class="social-link" href="https://wa.me/5592999999999" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+        </a>
+      </div>
     </section>
 
-    <div class="shirt-wrap drop" id="wrap">
-      <svg class="shirt" id="shirt" viewBox="0 -40 300 340" role="img" aria-label="Camisa AMZ"><use href="#tee"/></svg>
-      <div class="floor" aria-hidden="true"></div>
-    </div>
+    <!-- CENTRO -->
+    <section class="col-center">
+      <div class="garment-stage" id="garmentStage" aria-label="Arraste para trocar de camisa">
+        <div class="floor-shadow" aria-hidden="true"></div>
+        <div class="garment-slot" id="garmentSlot"></div>
+      </div>
 
-    <section class="buy rise" style="--d:120ms">
-      <p class="name" id="name"></p>
-      <p class="price" id="price"></p>
-      <div class="sizes" role="radiogroup" aria-label="Tamanho" id="sizes"></div>
+      <div class="stage-controls">
+        <button class="arrow-btn" id="prevBtn" aria-label="Camisa anterior">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+
+        <div class="motto">
+          Treine Forte.<br>Viva Amazônia.
+        </div>
+
+        <button class="arrow-btn" id="nextBtn" aria-label="Próxima camisa">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- DIREITA -->
+    <section class="col-right">
+      <div class="purchase-panel">
+        <div>
+          <div class="price-current" id="priceNow">R$ 139,90</div>
+          <div class="price-old" id="priceOld">R$ 169,90</div>
+        </div>
+
+        <div>
+          <div class="size-heading">Escolha seu tamanho</div>
+          <div class="sizes-row" id="sizesRow">
+            <button class="size-circle" data-size="P">P</button>
+            <button class="size-circle selected" data-size="M">M</button>
+            <button class="size-circle" data-size="G">G</button>
+            <button class="size-circle" data-size="GG">GG</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="next-preview" id="nextPreviewBtn" aria-label="Ver próxima peça">
+        <div id="nextPreviewSlot" style="width:94px;height:98px;"></div>
+        <span class="next-preview-label">Próxima</span>
+      </button>
     </section>
   </main>
-
-  <div class="foot rise" style="--d:160ms">
-    <div class="arrows">
-      <button class="arrow" id="prev" type="button" aria-label="Camisa anterior">&#8592;</button>
-      <button class="arrow" id="nextBtn" type="button" aria-label="Próxima camisa">&#8594;</button>
-    </div>
-    <p class="tag">Parintins, Amazonas<small>Força da Floresta</small></p>
-    <button class="next" id="thumb" type="button" aria-label="Ver próxima cor"><svg viewBox="0 -40 300 340" id="thumbSvg"><use href="#tee"/></svg></button>
-  </div>
 </div>
-<p class="sr-only" id="live" aria-live="polite"></p>
+
+<!-- BACKDROP + SACOLA LATERAL -->
+<div class="backdrop" id="globalBackdrop"></div>
+
+<aside class="drawer" id="bagDrawer" aria-label="Sua sacola">
+  <div class="drawer-head">
+    <strong style="font-size:13px;letter-spacing:0.14em;text-transform:uppercase;">Sua Sacola</strong>
+    <button class="icon-action" id="closeBagBtn" aria-label="Fechar sacola" style="color:#fff;">×</button>
+  </div>
+  <div class="drawer-items" id="bagItems"></div>
+  <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:14px;">
+    <div style="display:flex;justify-content:space-between;margin-bottom:14px;font-weight:700;font-variant-numeric:tabular-nums;">
+      <span>Total</span>
+      <span id="bagTotal">R$ 0,00</span>
+    </div>
+    <button class="checkout-btn" id="whatsappCheckoutBtn">Finalizar no WhatsApp</button>
+  </div>
+</aside>
+
+<!-- MODAL SOBRE A MARCA -->
+<div class="modal-card" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+    <h2 id="aboutTitle" style="margin:0;font-size:20px;">AMZ Activewear</h2>
+    <button class="icon-action" id="closeAboutBtn" aria-label="Fechar" style="color:#fff;">×</button>
+  </div>
+  <p style="margin:0 0 12px;font-size:14px;line-height:1.6;color:rgba(244,244,246,0.78);">
+    Nascida em Parintins (AM), a AMZ une modelagens pensadas para o físico de treino — Oversized Pump Cover, Compressão e Slim Fit — com a força visual da fauna e dos rios amazônicos.
+  </p>
+  <p style="margin:0;font-size:13px;color:rgba(244,244,246,0.58);">
+    Envios de Parintins/AM para todo o Brasil via atendimento direto no WhatsApp.
+  </p>
+</div>
+
+<div class="toast" id="toastEl" role="status" aria-live="polite"></div>
 
 <script>
-// Edite aqui: nome, preço, cores e fundo de cada camisa. "dark" = texto preto (fundo claro).
-var V=[
-  {name:"Camisa Onça Preta",price:89.9,shirt:"#0a0a0a",print:"#f2ebdd",dark:false},
-  {name:"Camisa Floresta Vermelha",price:99.9,shirt:"#b8231f",print:"#f2ebdd",dark:false},
-  {name:"Camisa AMZ Creme",price:89.9,shirt:"#efe6d2",print:"#0a0a0a",dark:true}
+const WHATSAPP_NUMBER = "5592999999999"; // Troque pelo número oficial da marca
+
+/* ============================================================================
+   1. LOGO DA ONÇA + ONDAS (SVG INLINE — NUNCA QUEBRA)
+   ============================================================================ */
+function amzLogoSVG(lightStroke = false) {
+  const strokeCol = lightStroke ? "#efe4d2" : "#121214";
+  return `
+  <svg viewBox="0 0 120 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="amzRed" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#eb2d3c"/>
+        <stop offset="100%" stop-color="#9e111d"/>
+      </linearGradient>
+      <linearGradient id="amzCream" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#fff6e8"/>
+        <stop offset="100%" stop-color="#d5c6af"/>
+      </linearGradient>
+    </defs>
+    <path d="M18 60 C18 26, 46 16, 68 16 C88 16, 97 30, 99 41 C105 32, 108 52, 94 68 C80 84, 66 96, 40 96 C16 96, 6 78, 18 60 Z"
+          fill="#121214" stroke="${strokeCol}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M24 42 C33 52, 48 52, 62 46 L64 34 C50 42, 37 40, 27 30 Z" fill="url(#amzRed)"/>
+    <path d="M26 60 C37 66, 52 66, 66 58 L64 46 C52 52, 41 52, 30 42 Z" fill="url(#amzCream)"/>
+    <path d="M35 76 C44 80, 58 80, 70 72 L66 60 C56 66, 45 66, 37 58 Z" fill="#2a2a30"/>
+    <path d="M41 92 C56 92, 75 80, 81 64 L73 56 C67 66, 54 76, 41 76 Z" fill="url(#amzRed)"/>
+    <path d="M55 34 C55 48, 61 58, 67 62 C73 66, 86 62, 92 54 C94 48, 96 42, 88 36 C80 32, 74 32, 68 26 C64 22, 57 26, 55 34 Z"
+          fill="url(#amzRed)" stroke="#121214" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M67 20 L75 12 L79 20 C77 22, 73 22, 67 20 Z" fill="#18181b" stroke="${strokeCol}" stroke-width="1.4"/>
+    <ellipse cx="64" cy="36" rx="2.3" ry="3.8" transform="rotate(-20 64 36)" fill="#0a0a0c"/>
+    <ellipse cx="74" cy="30" rx="2.8" ry="4.5" transform="rotate(30 74 30)" fill="#0a0a0c"/>
+    <ellipse cx="83" cy="44" rx="2" ry="3.6" fill="#0a0a0c"/>
+    <ellipse cx="71" cy="47" rx="2.4" ry="3.2" fill="#0a0a0c"/>
+    <path d="M71 56 C71 56, 79 56, 83 52 C83 52, 85 46, 79 42 C75 40, 69 43, 67 46 C67 50, 67 54, 71 56 Z"
+          fill="url(#amzCream)" stroke="#0a0a0c" stroke-width="1.5"/>
+    <path d="M65 31 C68 32, 72 32, 74 29 C72 28, 68 29, 65 31 Z" fill="#fff"/>
+  </svg>`;
+}
+
+/* ============================================================================
+   2. MOCKUP DA CAMISA NO CABIDE (SUBSTITUÍVEL POR PNG REAL NO CAMPO img)
+   ============================================================================ */
+function shirtOnHangerSVG(p) {
+  if (p.img) return `<img src="${p.img}" alt="${p.name}">`;
+  const uid = p.id;
+  return `
+  <svg viewBox="0 0 320 340" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 24px 24px rgba(0,0,0,0.34));pointer-events:none;">
+    <defs>
+      <linearGradient id="shirt-${uid}" x1="15%" y1="0%" x2="85%" y2="100%">
+        <stop offset="0%" stop-color="${p.shirtLight}"/>
+        <stop offset="48%" stop-color="${p.shirtBase}"/>
+        <stop offset="100%" stop-color="${p.shirtShade}"/>
+      </linearGradient>
+      <linearGradient id="wood-${uid}" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#c98e52"/>
+        <stop offset="50%" stop-color="#a56c35"/>
+        <stop offset="100%" stop-color="#7c4b1e"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Gancho e cabide de madeira -->
+    <path d="M160 12 C160 4, 169 4, 169 12 C169 18, 160 20, 160 28" fill="none" stroke="#d5d5da" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M160 28 L88 64 C84 66, 86 73, 92 72 L160 46 L228 72 C234 73, 236 66, 232 64 Z" fill="url(#wood-${uid})"/>
+
+    <!-- Corpo da camisa -->
+    <path d="M126 54
+             C138 72, 182 72, 194 54
+             L238 68
+             L288 122
+             L248 158
+             L228 134
+             L230 302
+             C230 308, 224 312, 218 312
+             L102 312
+             C96 312, 90 308, 90 302
+             L92 134
+             L72 158
+             L32 122
+             L82 68 Z"
+          fill="url(#shirt-${uid})"/>
+
+    <!-- Dobras sutis e gola -->
+    <path d="M126 54 C140 76, 180 76, 194 54" fill="none" stroke="${p.shirtShade}" stroke-width="7" stroke-linecap="round"/>
+    <path d="M130 56 C142 74, 178 74, 190 56" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+    <path d="M92 134 L104 185" stroke="rgba(0,0,0,0.12)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M228 134 L216 185" stroke="rgba(0,0,0,0.12)" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Etiqueta interna e brasão AMZ no peito -->
+    <rect x="148" y="69" width="24" height="10" rx="2" fill="rgba(0,0,0,0.22)"/>
+    <g transform="translate(184, 108) scale(0.28)">
+      <path d="M18 60 C18 26, 46 16, 68 16 C88 16, 97 30, 99 41 C105 32, 108 52, 94 68 C80 84, 66 96, 40 96 C16 96, 6 78, 18 60 Z" fill="#121214"/>
+      <path d="M24 42 C33 52, 48 52, 62 46 L64 34 C50 42, 37 40, 27 30 Z" fill="#d92332"/>
+      <path d="M26 60 C37 66, 52 66, 66 58 L64 46 C52 52, 41 52, 30 42 Z" fill="#efe4d2"/>
+      <path d="M55 34 C55 48, 61 58, 67 62 C73 66, 86 62, 92 54 C94 48, 96 42, 88 36 C80 32, 74 32, 68 26 C64 22, 57 26, 55 34 Z" fill="#d92332"/>
+    </g>
+    <text x="160" y="294" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="3" fill="${p.inkOnDark ? 'rgba(255,255,255,0.28)' : 'rgba(18,18,20,0.25)'}">AMZ ACTIVEWEAR</text>
+  </svg>`;
+}
+
+/* ============================================================================
+   3. PRODUTOS (MESMA SEQUÊNCIA VISUAL DO VÍDEO ADAPTADA PARA A AMZ)
+   ============================================================================ */
+const PRODUCTS = [
+  {
+    id: "amz-black",
+    cat: "compressao",
+    fit: "Compressão Segunda Pele",
+    name: "Compressão Ônix\nGarra Amazônica.",
+    shortName: "Compressão Ônix — Garra Amazônica",
+    desc: "Poliamida fria de alta compressão e secagem rápida, moldada para destacar o físico nos treinos intensos.",
+    price: 159.90,
+    oldPrice: 189.90,
+    shirtLight: "#434348",
+    shirtBase: "#242428",
+    shirtShade: "#121215",
+    inkOnDark: true,
+    bgCenter: "#434347",
+    bgEdge: "#171719",
+    theme: "dark",
+    img: ""
+  },
+  {
+    id: "amz-cream",
+    cat: "oversized",
+    fit: "Oversized Areia",
+    name: "Oversized Areia\nForça da Floresta.",
+    shortName: "Oversized Areia — Força da Floresta",
+    desc: "Malha 100% algodão penteado 30.1 encorpado com caimento quadrado e gola reforçada de 3 cm.",
+    price: 139.90,
+    oldPrice: 169.90,
+    shirtLight: "#fbf6df",
+    shirtBase: "#ece4c4",
+    shirtShade: "#cbc19b",
+    inkOnDark: false,
+    bgCenter: "#f0ead0",
+    bgEdge: "#b8b093",
+    theme: "light",
+    img: ""
+  },
+  {
+    id: "amz-brown",
+    cat: "oversized",
+    fit: "Oversized Selva",
+    name: "Oversized Cacau\nRaiz do Amazonas.",
+    shortName: "Oversized Cacau — Raiz do Amazonas",
+    desc: "Modelagem Pump Cover pensada para treinos pesados de superiores e presença marcante no streetwear.",
+    price: 139.90,
+    oldPrice: 169.90,
+    shirtLight: "#7c675b",
+    shirtBase: "#5f4c42",
+    shirtShade: "#3f3129",
+    inkOnDark: true,
+    bgCenter: "#856e61",
+    bgEdge: "#3f3129",
+    theme: "dark",
+    img: ""
+  },
+  {
+    id: "amz-white",
+    cat: "slim",
+    fit: "Slim Fit Treino",
+    name: "Slim Fit Branca\nRios & Ondas.",
+    shortName: "Slim Fit Branca — Rios & Ondas",
+    desc: "Corte ajustado com elastano para mobilidade total, mantendo frescor e leveza no calor amazônico.",
+    price: 129.90,
+    oldPrice: 159.90,
+    shirtLight: "#ffffff",
+    shirtBase: "#f0efec",
+    shirtShade: "#cfceca",
+    inkOnDark: false,
+    bgCenter: "#f2f1ef",
+    bgEdge: "#bdbcb8",
+    theme: "light",
+    img: ""
+  },
+  {
+    id: "amz-crimson",
+    cat: "compressao",
+    fit: "Drop Especial — Rubi",
+    name: "Vista Sua Garra.\nDefina Seu Ritmo.",
+    shortName: "Compressão Rubi — Drop Especial",
+    desc: "Edição assinatura AMZ em vermelho rubi intenso, unindo performance atlética e identidade de Parintins.",
+    price: 169.90,
+    oldPrice: 199.90,
+    shirtLight: "#e3173e",
+    shirtBase: "#b80d2c",
+    shirtShade: "#6e0418",
+    inkOnDark: true,
+    bgCenter: "#d90f35",
+    bgEdge: "#5c0314",
+    theme: "dark",
+    img: ""
+  }
 ];
-var brl=new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
-var $=function(id){return document.getElementById(id)};
-var i=0,busy=null;
 
-["P","M","G","GG"].forEach(function(s,k){
-  var b=document.createElement("button");
-  b.type="button";b.className="size";b.setAttribute("role","radio");
-  b.setAttribute("aria-checked",String(k===1));b.textContent=s;
-  b.onclick=function(){document.querySelectorAll(".size").forEach(function(x){x.setAttribute("aria-checked",String(x===b))})};
-  $("sizes").appendChild(b);
+/* ============================================================================
+   4. ESTADO, TEMA DINÂMICO E TRANSIÇÃO DE CONTINUIDADE
+   ============================================================================ */
+let activeIndex = 4; // Começa na Vermelha Rubi (igual ao primeiro quadro do vídeo)
+let selectedSize = "M";
+let isAnimatingSwap = false;
+
+const rootStyle = document.documentElement.style;
+const garmentSlot = document.getElementById('garmentSlot');
+const garmentStage = document.getElementById('garmentStage');
+const copyBlock = document.getElementById('copyBlock');
+const nextPreviewSlot = document.getElementById('nextPreviewSlot');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+
+const money = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+function applyThemeTokens(p) {
+  rootStyle.setProperty('--bg-center', p.bgCenter);
+  rootStyle.setProperty('--bg-edge', p.bgEdge);
+
+  const isLight = p.theme === 'light';
+  rootStyle.setProperty('--ink', isLight ? '#141416' : '#f8f7f4');
+  rootStyle.setProperty('--ink-muted', isLight ? 'rgba(20, 20, 22, 0.70)' : 'rgba(248, 247, 244, 0.78)');
+  rootStyle.setProperty('--surface-pill', isLight ? 'rgba(20, 20, 22, 0.08)' : 'rgba(255, 255, 255, 0.14)');
+  rootStyle.setProperty('--surface-pill-active', isLight ? '#141416' : '#ffffff');
+  rootStyle.setProperty('--ink-pill-active', isLight ? '#ffffff' : '#121214');
+  rootStyle.setProperty('--border-subtle', isLight ? 'rgba(20, 20, 22, 0.22)' : 'rgba(248, 247, 244, 0.28)');
+  rootStyle.setProperty('--cta-bg', isLight ? '#141416' : '#ffffff');
+  rootStyle.setProperty('--cta-ink', isLight ? '#ffffff' : '#121214');
+
+  document.getElementById('brandLogoSlot').innerHTML = amzLogoSVG(!isLight);
+}
+
+function renderStageContent(p, direction = 0) {
+  applyThemeTokens(p);
+
+  // Texto com leve blur de crossfade (emil-design-eng)
+  if (direction !== 0) copyBlock.classList.add('swapping');
+  setTimeout(() => {
+    document.getElementById('productFit').textContent = p.fit;
+    document.getElementById('productTitle').innerHTML = p.name.replace('\n', '<br>');
+    document.getElementById('productDesc').textContent = p.desc;
+    document.getElementById('priceNow').textContent = money(p.price);
+    document.getElementById('priceOld').textContent = money(p.oldPrice);
+    copyBlock.classList.remove('swapping');
+  }, direction === 0 ? 0 : 90);
+
+  // Próxima miniatura no canto inferior direito
+  const previewIdx = (activeIndex + 1) % PRODUCTS.length;
+  nextPreviewSlot.innerHTML = shirtOnHangerSVG(PRODUCTS[previewIdx]);
+
+  // Setas com visibilidade nas pontas (igual ao vídeo)
+  prevBtn.classList.toggle('hidden-edge', activeIndex === 0);
+  nextBtn.classList.toggle('hidden-edge', activeIndex === PRODUCTS.length - 1);
+
+  // Animação de continuidade com WAAPI (GPU, interruptível)
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (direction === 0 || reduceMotion) {
+    garmentSlot.innerHTML = shirtOnHangerSVG(p);
+    if (direction !== 0) {
+      garmentSlot.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
+    }
+    return;
+  }
+
+  isAnimatingSwap = true;
+  const exitTo = direction > 0
+    ? 'translate(-32%, -38%) scale(0.68)'
+    : 'translate(38%, 36%) scale(0.42)';
+  const enterFrom = direction > 0
+    ? 'translate(38%, 36%) scale(0.42)'
+    : 'translate(-32%, -38%) scale(0.68)';
+
+  const outAnim = garmentSlot.animate(
+    [
+      { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+      { transform: exitTo, opacity: 0 }
+    ],
+    { duration: 210, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
+  );
+
+  outAnim.onfinish = () => {
+    garmentSlot.innerHTML = shirtOnHangerSVG(p);
+    const inAnim = garmentSlot.animate(
+      [
+        { transform: enterFrom, opacity: 0 },
+        { transform: 'translate(0, 0) scale(1)', opacity: 1 }
+      ],
+      { duration: 320, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
+    );
+    inAnim.onfinish = () => { isAnimatingSwap = false; };
+  };
+}
+
+function goToProduct(newIdx, dirHint) {
+  if (newIdx < 0 || newIdx >= PRODUCTS.length || newIdx === activeIndex || isAnimatingSwap) return;
+  const dir = dirHint ?? (newIdx > activeIndex ? 1 : -1);
+  activeIndex = newIdx;
+  renderStageContent(PRODUCTS[activeIndex], dir);
+}
+
+prevBtn.addEventListener('click', () => goToProduct(activeIndex - 1, -1));
+nextBtn.addEventListener('click', () => goToProduct(activeIndex + 1, 1));
+document.getElementById('nextPreviewBtn').addEventListener('click', () => {
+  const nextIdx = (activeIndex + 1) % PRODUCTS.length;
+  goToProduct(nextIdx, 1);
 });
 
-function paint(n,first){
-  var v=V[n],nx=V[(n+1)%V.length];
-  var sh=$("shirt");
-  sh.style.setProperty("--c",v.shirt);sh.style.setProperty("--p",v.print);
-  $("thumbSvg").style.setProperty("--c",nx.shirt);$("thumbSvg").style.setProperty("--p",nx.print);
-  $("name").textContent=v.name;$("price").textContent=brl.format(v.price);
-  document.body.classList.toggle("tone-dark",v.dark);
-  document.querySelectorAll(".bg").forEach(function(b){b.classList.toggle("on",+b.dataset.bg===n)});
-  document.querySelector('meta[name="theme-color"]').content=["#0a0a0a","#b8231f","#efe6d2"][n]||"#0a0a0a";
-  if(!first)$("live").textContent=v.name+", "+brl.format(v.price);
-}
-function go(dir){
-  var sh=$("shirt");
-  clearTimeout(busy);
-  sh.classList.add("out");
-  busy=setTimeout(function(){
-    i=(i+dir+V.length)%V.length;
-    paint(i);
-    sh.classList.remove("out");sh.classList.add("pre");
-    void sh.offsetWidth;
-    sh.classList.remove("pre");
-  },160);
-}
-$("prev").onclick=function(){go(-1)};
-$("nextBtn").onclick=function(){go(1)};
-$("thumb").onclick=function(){go(1)};
-document.addEventListener("keydown",function(e){
-  if(e.key==="ArrowLeft")go(-1);
-  if(e.key==="ArrowRight")go(1);
-});
-// Deslizar no celular: distância ou velocidade
-var sx=0,st=0;
-$("wrap").addEventListener("pointerdown",function(e){sx=e.clientX;st=Date.now()});
-$("wrap").addEventListener("pointerup",function(e){
-  var d=e.clientX-sx,t=Math.max(Date.now()-st,1);
-  if(Math.abs(d)>50||Math.abs(d)/t>0.11)go(d<0?1:-1);
+// Navegação pelas abas do topo
+document.querySelectorAll('.nav-pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const cat = btn.dataset.cat;
+    if (cat === 'about') {
+      openAboutModal();
+      return;
+    }
+    document.querySelectorAll('.nav-pill').forEach(x => x.classList.toggle('active', x === btn));
+    if (cat === 'all') return;
+    const hit = PRODUCTS.findIndex(p => p.cat === cat);
+    if (hit !== -1) goToProduct(hit);
+  });
 });
 
-paint(0,true);
+document.getElementById('brandHomeBtn').addEventListener('click', () => {
+  document.querySelectorAll('.nav-pill').forEach(x => x.classList.toggle('active', x.dataset.cat === 'all'));
+  goToProduct(4);
+});
 
-// Splash: aparece só uma vez por sessão e é pulada com movimento reduzido
-var seen=false;
-try{seen=sessionStorage.getItem("amz-intro")==="1"}catch(e){}
-var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-function ready(){document.body.classList.add("ready")}
-if(seen||reduce){$("splash").style.display="none";ready()}
-else{
-  var s=$("splash");
-  requestAnimationFrame(function(){s.classList.add("start")});
-  setTimeout(function(){
-    s.classList.add("done");ready();
-    try{sessionStorage.setItem("amz-intro","1")}catch(e){}
-  },1100);
-  setTimeout(function(){s.style.display="none"},1700);
+// Seleção de tamanho
+document.querySelectorAll('.size-circle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    selectedSize = btn.dataset.size;
+    document.querySelectorAll('.size-circle').forEach(x => x.classList.toggle('selected', x === btn));
+  });
+});
+
+/* ============================================================================
+   5. GESTO DE ARRASTAR 1:1 NA CAMISA + FLICK POR VELOCIDADE + RUBBER-BAND
+   ============================================================================ */
+(function bindStageSwipe() {
+  let dragging = false;
+  let startX = 0;
+  let startTime = 0;
+  let currentDx = 0;
+
+  garmentStage.addEventListener('pointerdown', e => {
+    if (isAnimatingSwap || e.button > 0) return;
+    dragging = true;
+    startX = e.clientX;
+    startTime = performance.now();
+    currentDx = 0;
+    garmentStage.setPointerCapture(e.pointerId);
+  });
+
+  garmentStage.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    let dx = e.clientX - startX;
+    const atStart = activeIndex === 0 && dx > 0;
+    const atEnd = activeIndex === PRODUCTS.length - 1 && dx < 0;
+    // Resistência (rubber-band) nas extremidades
+    if (atStart || atEnd) dx *= 0.26;
+    currentDx = dx;
+    garmentSlot.style.transform = `translateX(${dx}px) rotate(${dx * 0.025}deg)`;
+  });
+
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false;
+    const elapsed = Math.max(16, performance.now() - startTime);
+    const velocity = Math.abs(currentDx) / elapsed;
+    const shouldAdvance = currentDx < -65 || (currentDx < -20 && velocity > 0.25);
+    const shouldGoBack  = currentDx > 65  || (currentDx > 20 && velocity > 0.25);
+
+    garmentSlot.style.transform = '';
+    if (shouldAdvance && activeIndex < PRODUCTS.length - 1) {
+      goToProduct(activeIndex + 1, 1);
+    } else if (shouldGoBack && activeIndex > 0) {
+      goToProduct(activeIndex - 1, -1);
+    } else {
+      garmentSlot.animate(
+        [{ transform: `translateX(${currentDx}px)` }, { transform: 'translateX(0)' }],
+        { duration: 220, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
+      );
+    }
+  }
+
+  garmentStage.addEventListener('pointerup', endDrag);
+  garmentStage.addEventListener('pointercancel', endDrag);
+})();
+
+/* ============================================================================
+   6. SACOLA LATERAL (COM SWIPE PARA FECHAR) + TOAST + WHATSAPP
+   ============================================================================ */
+const cart = [];
+const backdrop = document.getElementById('globalBackdrop');
+const bagDrawer = document.getElementById('bagDrawer');
+const aboutModal = document.getElementById('aboutModal');
+const toastEl = document.getElementById('toastEl');
+let toastTimer;
+
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
 }
+
+function openBag() {
+  aboutModal.classList.remove('open');
+  backdrop.classList.add('open');
+  bagDrawer.classList.add('open');
+}
+function closeOverlays() {
+  backdrop.classList.remove('open');
+  bagDrawer.classList.remove('open');
+  aboutModal.classList.remove('open');
+}
+function openAboutModal() {
+  bagDrawer.classList.remove('open');
+  backdrop.classList.add('open');
+  aboutModal.classList.add('open');
+}
+
+document.getElementById('openBagBtn').addEventListener('click', openBag);
+document.getElementById('closeBagBtn').addEventListener('click', closeOverlays);
+document.getElementById('closeAboutBtn').addEventListener('click', closeOverlays);
+backdrop.addEventListener('click', closeOverlays);
+
+// Swipe para a direita na sacola para fechar
+(function bindDrawerSwipe() {
+  let dragging = false, startX = 0, startTime = 0, dx = 0;
+  bagDrawer.addEventListener('pointerdown', e => {
+    if (!bagDrawer.classList.contains('open') || e.target.closest('button')) return;
+    dragging = true;
+    startX = e.clientX;
+    startTime = performance.now();
+    dx = 0;
+    bagDrawer.classList.add('dragging');
+  });
+  bagDrawer.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    dx = Math.max(0, e.clientX - startX);
+    bagDrawer.style.transform = `translateX(${dx}px)`;
+  });
+  function release() {
+    if (!dragging) return;
+    dragging = false;
+    bagDrawer.classList.remove('dragging');
+    const vel = dx / Math.max(16, performance.now() - startTime);
+    bagDrawer.style.transform = '';
+    if (dx > 110 || vel > 0.35) closeOverlays();
+  }
+  bagDrawer.addEventListener('pointerup', release);
+  bagDrawer.addEventListener('pointercancel', release);
+})();
+
+function renderBag() {
+  const itemsEl = document.getElementById('bagItems');
+  const badge = document.getElementById('cartBadge');
+  const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+  const totalVal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+  badge.textContent = totalQty;
+  badge.classList.toggle('empty', totalQty === 0);
+  document.getElementById('bagTotal').textContent = money(totalVal);
+
+  if (!cart.length) {
+    itemsEl.innerHTML = `<p style="color:rgba(255,255,255,0.55);font-size:13.5px;">Sua sacola está vazia.</p>`;
+    return;
+  }
+
+  itemsEl.innerHTML = cart.map((item, idx) => `
+    <div class="bag-row">
+      <div style="min-width:0;">
+        <div class="bag-row-title">${item.name}</div>
+        <small style="color:rgba(255,255,255,0.6);font-variant-numeric:tabular-nums;">Tamanho ${item.size} &bull; ${money(item.price)}</small>
+      </div>
+      <div class="qty-ctrl">
+        <button class="qty-btn" data-act="dec" data-idx="${idx}">-</button>
+        <span style="font-size:13px;font-variant-numeric:tabular-nums;min-width:18px;text-align:center;">${item.qty}</span>
+        <button class="qty-btn" data-act="inc" data-idx="${idx}">+</button>
+      </div>
+    </div>
+  `).join('');
+
+  itemsEl.querySelectorAll('.qty-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      const i = Number(b.dataset.idx);
+      if (b.dataset.act === 'inc') cart[i].qty++;
+      else { cart[i].qty--; if (cart[i].qty <= 0) cart.splice(i, 1); }
+      renderBag();
+    });
+  });
+}
+
+document.getElementById('addToBagBtn').addEventListener('click', () => {
+  const p = PRODUCTS[activeIndex];
+  const found = cart.find(i => i.id === p.id && i.size === selectedSize);
+  if (found) found.qty++;
+  else cart.push({ id: p.id, name: p.shortName, price: p.price, size: selectedSize, qty: 1 });
+  renderBag();
+  showToast(`${p.shortName} (${selectedSize}) adicionada à sacola`);
+});
+
+document.getElementById('whatsappCheckoutBtn').addEventListener('click', () => {
+  if (!cart.length) return;
+  const lines = cart.map(i => `• ${i.qty}x ${i.name} (Tam: ${i.size}) — ${money(i.price * i.qty)}`).join('\n');
+  const total = money(cart.reduce((s, i) => s + i.price * i.qty, 0));
+  const msg = encodeURIComponent(`Olá! Vim pelo site da AMZ Activewear e quero fechar este pedido:\n\n${lines}\n\nTotal: ${total}`);
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+});
+
+// Inicializa
+renderStageContent(PRODUCTS[activeIndex], 0);
+renderBag();
 </script>
 </body>
 </html>
